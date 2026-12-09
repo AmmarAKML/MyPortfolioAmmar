@@ -4,7 +4,6 @@
     var $ = function (sel, root) { return (root || document).querySelector(sel); };
     var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
-    /* ---------- 1. Live clock + last-updated date (footer) ---------- */
     function tick() {
         var el = $("#clock");
         if (el) el.textContent = new Date().toLocaleString("en-MY", { dateStyle: "medium", timeStyle: "medium" });
@@ -18,7 +17,6 @@
         upd.textContent = isNaN(d) ? "28 Nov 2026" : d.toLocaleDateString("en-MY", { day: "numeric", month: "short", year: "numeric" });
     }
 
-    /* ---------- 2. Scroll progress bar ---------- */
     var bar = $("#progress");
     function onScroll() {
         if (!bar) return;
@@ -29,7 +27,6 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
-    /* ---------- 3. Mobile menu ---------- */
     var menuBtn = $(".menu-btn"), links = $(".nav-links");
     if (menuBtn && links) {
         menuBtn.addEventListener("click", function () {
@@ -39,7 +36,6 @@
         });
     }
 
-    /* ---------- 4. Time-based greeting + typing effect (home) ---------- */
     var greet = $("#greeting");
     if (greet) {
         var hr = new Date().getHours();
@@ -60,7 +56,6 @@
         })();
     }
 
-    /* ---------- 5. Reveal-on-scroll + skill bars + counters ---------- */
     function countUp(el) {
         var target = parseInt(el.getAttribute("data-count"), 10), n = 0;
         var step = Math.max(1, Math.ceil(target / 40));
@@ -86,7 +81,6 @@
         $$(".bar i").forEach(function (i) { i.style.width = i.getAttribute("data-w") + "%"; });
     }
 
-    /* ---------- 6. Gallery lightbox (click, arrows, Esc) ---------- */
     var box = $("#lightbox");
     if (box) {
         var imgs = $$(".gallery img"), idx = 0;
@@ -109,12 +103,11 @@
         });
     }
 
-    /* ---------- 7. Image map: keep hotspots aligned when the photo resizes ---------- */
     var mapImg = $("#familyPhoto");
     if (mapImg) {
         var areas = $$("map[name='familymap'] area");
         areas.forEach(function (a) { a.setAttribute("data-orig", a.getAttribute("coords")); });
-        var BASE_W = 640;   // coords were measured on a 640px-wide photo
+        var BASE_W = 640; 
         function scaleMap() {
             var r = mapImg.clientWidth / BASE_W;
             areas.forEach(function (a) {
@@ -125,7 +118,6 @@
         window.addEventListener("resize", scaleMap);
         mapImg.addEventListener("load", scaleMap);
         scaleMap();
-        // highlight the card that was clicked in the image map
         window.addEventListener("hashchange", function () {
             var t = document.getElementById(location.hash.slice(1));
             if (t && t.classList.contains("tl-item")) {
@@ -135,7 +127,6 @@
         });
     }
 
-    /* ---------- 8. Audio: spin the vinyl while the song plays ---------- */
     var audio = $("#song"), vinyl = $(".vinyl");
     if (audio && vinyl) {
         audio.addEventListener("play", function () { vinyl.classList.add("spin"); });
@@ -143,14 +134,12 @@
         audio.addEventListener("ended", function () { vinyl.classList.remove("spin"); });
     }
 
-    /* ---------- 9. Experience table: count the rows ---------- */
     var total = $("#total");
     if (total) {
         var n = $$("#expTable tbody tr").length;
         total.textContent = n + (n === 1 ? " experience" : " experiences");
     }
 
-    /* ---------- 10. Contact form: validation + toast notification ---------- */
     var toast = $("#toast");
     function notify(msg) {
         if (!toast) return;
@@ -176,7 +165,7 @@
             if (msg.value.trim().length < 10) { $("#msgErr").textContent = "Message must be at least 10 characters."; ok = false; }
             if (!ok) return;
 
-            // Static site (GitHub Pages) has no server, so open the visitor's mail app instead.
+        
             var subject = encodeURIComponent($("#subject").value + " - from " + name);
             var body = encodeURIComponent(msg.value + "\n\n" + name + " (" + email + ")");
             notify("Thank you, " + name + "! Opening your email app...");
