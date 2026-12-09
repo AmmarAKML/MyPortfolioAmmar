@@ -1,5 +1,3 @@
-/* ---------- 1. VARIABLES & RESET ---------- */
-
 :root {
     --bg: #0d0e11;
     --bg-soft: #14151a;
@@ -61,7 +59,6 @@ a:hover {
     color: #000;
 }
 
-/* skip link for accessibility */
 
 .skip {
     position: absolute;
@@ -78,7 +75,6 @@ a:hover {
     left: 8px;
 }
 
-/* ---------- 2. TYPOGRAPHY ---------- */
 
 h1,
 h2,
@@ -171,7 +167,6 @@ sub {
     color: var(--accent);
 }
 
-/* ---------- 3. NAVIGATION ---------- */
 
 header.site-header {
     position: sticky;
@@ -245,8 +240,6 @@ nav.main-nav {
     cursor: pointer;
 }
 
-/* scroll progress bar (driven by JS) */
-
 #progress {
     position: fixed;
     top: 0;
@@ -257,7 +250,6 @@ nav.main-nav {
     z-index: 200;
 }
 
-/* ---------- 4. HERO & MARQUEE ---------- */
 
 .hero {
     position: relative;
@@ -527,7 +519,6 @@ section.alt {
     margin-top: 44px;
 }
 
-/* ---------- 6. CARDS, BENTO, LISTS ---------- */
 
 .grid-2 {
     display: grid;
